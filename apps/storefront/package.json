@@ -12,10 +12,12 @@
     "build": "next build",
     "start": "next start -p 8000",
     "lint": "eslint .",
+    "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
     "@adyen/adyen-web": "^6.46.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@headlessui/react": "^2.2.0",
     "@medusajs/icons": "2.23.2",
     "@medusajs/instantsearch-adapter": "2.23.2",
@@ -36,7 +38,8 @@
     "react-dom": "19.0.5",
     "react-instantsearch": "^7.46.0",
     "server-only": "^0.0.1",
-    "tailwindcss-radix": "^2.8.0"
+    "tailwindcss-radix": "^2.8.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^7.17.5",

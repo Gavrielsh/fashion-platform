@@ -38,6 +38,13 @@ export default async function Nav() {
           </div>
 
           <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+            <LocalizedClientLink
+              className="hidden small:block hover:text-ui-fg-base"
+              href="/stylist"
+              data-testid="nav-stylist-link"
+            >
+              סטייליסט
+            </LocalizedClientLink>
             <Search />
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink

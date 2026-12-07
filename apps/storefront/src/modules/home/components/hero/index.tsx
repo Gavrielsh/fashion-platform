@@ -26,6 +26,12 @@ const Hero = () => {
             לכל המוצרים
           </LocalizedClientLink>
           <LocalizedClientLink
+            href="/stylist"
+            className="rounded-full border border-ui-border-strong px-6 py-3 text-ui-fg-base transition-colors hover:bg-ui-bg-base"
+          >
+            סטייליסט אישי
+          </LocalizedClientLink>
+          <LocalizedClientLink
             href="/categories/shoes"
             className="rounded-full border border-ui-border-strong px-6 py-3 text-ui-fg-base transition-colors hover:bg-ui-bg-base"
           >

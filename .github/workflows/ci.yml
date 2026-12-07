@@ -50,6 +50,10 @@ jobs:
         working-directory: apps/storefront
         run: pnpm run lint
 
+      - name: Storefront unit tests
+        working-directory: apps/storefront
+        run: pnpm run test
+
       - name: Backend unit tests
         working-directory: apps/backend
         run: pnpm run test:unit
@@ -93,3 +97,29 @@ jobs:
           cp .env.template .env.local
           sed -i "s/^NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=.*/NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=$MEDUSA_PUBLISHABLE_KEY/" .env.local
           pnpm run build
+
+      - name: Start mock Claude API and storefront
+        working-directory: apps/storefront
+        run: |
+          node ../../scripts/mock-anthropic-server.mjs > "$RUNNER_TEMP/mock-anthropic.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/mock-anthropic.pid"
+          ANTHROPIC_API_KEY=test ANTHROPIC_BASE_URL=http://localhost:4020 \
+            pnpm run start > "$RUNNER_TEMP/storefront.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:8000/il && exit 0
+            sleep 2
+          done
+          tail -100 "$RUNNER_TEMP/storefront.log"
+          exit 1
+
+      - name: Stylist smoke test (AI mode, mock model)
+        run: EXPECT_MODE=ai node scripts/smoke-stylist.mjs
+
+      - name: Stylist smoke test (fallback to basic mode when the model is down)
+        run: |
+          kill "$(cat "$RUNNER_TEMP/mock-anthropic.pid")"
+          EXPECT_MODE=basic node scripts/smoke-stylist.mjs
+
+      - name: Storefront log
+        if: failure()
+        run: tail -200 "$RUNNER_TEMP/storefront.log" || true
