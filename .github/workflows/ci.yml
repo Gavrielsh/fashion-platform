@@ -55,12 +55,13 @@ jobs:
       - name: Start backend
         working-directory: apps/backend
         run: |
-          pnpm run dev > backend.log 2>&1 &
+          # Log outside the app folder: the dev server restarts on any file change in it.
+          pnpm run dev > "$RUNNER_TEMP/backend.log" 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:9000/health && exit 0
             sleep 2
           done
-          cat backend.log
+          tail -100 "$RUNNER_TEMP/backend.log"
           exit 1
 
       - name: Read publishable key
