@@ -46,10 +46,18 @@ jobs:
         working-directory: apps/backend
         run: pnpm run lint
 
+      - name: Backend unit tests
+        working-directory: apps/backend
+        run: pnpm run test:unit
+
+      - name: Start mock Grow API
+        run: node scripts/mock-grow-server.mjs > "$RUNNER_TEMP/mock-grow.log" 2>&1 &
+
       - name: Migrate and seed
         working-directory: apps/backend
         run: |
           cp .env.template .env
+          sed -i "s/^GROW_USER_ID=.*/GROW_USER_ID=test/; s/^GROW_PAGE_CODE=.*/GROW_PAGE_CODE=test/; s|^GROW_API_URL=.*|GROW_API_URL=http://localhost:4010|" .env
           pnpm exec medusa db:migrate
 
       - name: Start backend
@@ -71,6 +79,9 @@ jobs:
 
       - name: Checkout smoke test
         run: node scripts/smoke-checkout.mjs
+
+      - name: Grow payments smoke test
+        run: node scripts/smoke-grow.mjs
 
       - name: Build storefront
         working-directory: apps/storefront
