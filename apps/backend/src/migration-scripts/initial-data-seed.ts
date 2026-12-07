@@ -174,7 +174,7 @@ export default async function initial_data_seed({
           name: ISRAEL_STORE.regionName,
           currency_code: currencyCode,
           countries: [countryCode],
-          payment_providers: ["pp_system_default"],
+          payment_providers: ["pp_grow_grow", "pp_system_default"],
           is_tax_inclusive: ISRAEL_STORE.pricesIncludeTax,
           metadata: {
             ...DEFAULT_REGION_STORE_POLICIES,

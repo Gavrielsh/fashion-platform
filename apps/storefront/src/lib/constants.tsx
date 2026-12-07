@@ -25,6 +25,10 @@ export const paymentInfoMap: Record<
     title: "PayPal",
     icon: <PayPal />,
   },
+  pp_grow_grow: {
+    title: "כרטיס אשראי, Bit, Apple Pay ו-Google Pay",
+    icon: <CreditCard />,
+  },
   pp_system_default: {
     title: "Manual Payment",
     icon: <CreditCard />,
@@ -98,6 +102,9 @@ export const isStripeLike = (providerId?: string) => {
 
 export const isPaypal = (providerId?: string) => {
   return providerId?.startsWith("pp_paypal")
+}
+export const isGrow = (providerId?: string) => {
+  return providerId === "pp_grow_grow"
 }
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")

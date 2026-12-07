@@ -13,9 +13,9 @@
 | מע"מ 18% כולל במחיר, כנתון ולא כקוד | בוצע |
 | עגלה, Checkout והזמנות | בוצע, נבדק מקצה לקצה ב-`scripts/smoke-checkout.mjs` |
 | משלוחים: רגיל, מהיר, איסוף עצמי | בוצע עם ספק ידני; חיבור לחברת שילוח ממתין להחלטה |
-| ספק סליקה ישראלי | ממתין להחלטה; כרגע ספק בדיקה של Medusa (`pp_system_default`) |
+| ספק סליקה ישראלי | Grow: מחובר ונבדק מול שרת מדומה, ממתין לפרטי חשבון בדיקה מ-Grow (ראו [payments-grow.md](payments-grow.md)) |
 | Admin Dashboard בסיסי | בוצע (ממשק הניהול של Medusa ב-`/app`) |
-| CI | בוצע: Lint ל-Backend, מיגרציות, בדיקת רכישה ו-Build לחנות |
+| CI | בוצע: Lint ובדיקות יחידה ל-Backend, מיגרציות, בדיקות רכישה (כולל Grow) ו-Build לחנות |
 | Object Storage (S3) | טרם |
 | Logging, Sentry, OpenTelemetry | טרם |
 
