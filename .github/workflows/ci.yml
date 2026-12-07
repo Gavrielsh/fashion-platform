@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-checkout-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: medusa
+          POSTGRES_PASSWORD: medusa
+          POSTGRES_DB: fashion
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U medusa -d fashion"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://medusa:medusa@localhost:5432/fashion
+      PGPASSWORD: medusa
+      MEDUSA_DISABLE_TELEMETRY: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Enable database extensions
+        run: psql -h localhost -U medusa -d fashion -f infrastructure/docker/postgres-init.sql
+
+      - name: Lint backend
+        working-directory: apps/backend
+        run: pnpm run lint
+
+      - name: Migrate and seed
+        working-directory: apps/backend
+        run: |
+          cp .env.template .env
+          pnpm exec medusa db:migrate
+
+      - name: Start backend
+        working-directory: apps/backend
+        run: |
+          # Log outside the app folder: the dev server restarts on any file change in it.
+          pnpm run dev > "$RUNNER_TEMP/backend.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:9000/health && exit 0
+            sleep 2
+          done
+          tail -100 "$RUNNER_TEMP/backend.log"
+          exit 1
+
+      - name: Read publishable key
+        run: |
+          key=$(psql -h localhost -U medusa -d fashion -Atc "select token from api_key where type='publishable' limit 1")
+          echo "MEDUSA_PUBLISHABLE_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: Checkout smoke test
+        run: node scripts/smoke-checkout.mjs
+
+      - name: Build storefront
+        working-directory: apps/storefront
+        run: |
+          cp .env.template .env.local
+          sed -i "s/^NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=.*/NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=$MEDUSA_PUBLISHABLE_KEY/" .env.local
+          pnpm run build
