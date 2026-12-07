@@ -46,6 +46,10 @@ jobs:
         working-directory: apps/backend
         run: pnpm run lint
 
+      - name: Lint storefront
+        working-directory: apps/storefront
+        run: pnpm run lint
+
       - name: Backend unit tests
         working-directory: apps/backend
         run: pnpm run test:unit

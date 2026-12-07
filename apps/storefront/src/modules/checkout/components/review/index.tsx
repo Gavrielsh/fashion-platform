@@ -1,5 +1,6 @@
 "use client"
 
+import { STORE_NAME } from "@lib/brand"
 import { Heading, Text, clx } from "@modules/common/components/ui"
 
 import PaymentButton from "../payment-button"
@@ -32,7 +33,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             }
           )}
         >
-          Review
+          סיכום וביצוע
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (
@@ -40,10 +41,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                By clicking the Place Order button, you confirm that you have
-                read, understand and accept our Terms of Use, Terms of Sale and
-                Returns Policy and acknowledge that you have read Medusa
-                Store&apos;s Privacy Policy.
+                בלחיצה על ביצוע הזמנה את/ה מאשר/ת שקראת והסכמת לתנאי השימוש, לתנאי המכירה ולמדיניות ההחזרות, ושקראת את מדיניות הפרטיות של {STORE_NAME}.
               </Text>
             </div>
           </div>

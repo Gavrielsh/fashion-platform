@@ -9,6 +9,7 @@ import {
   createApiKeysWorkflow,
   createInventoryLevelsWorkflow,
   createProductCategoriesWorkflow,
+  createProductOptionsWorkflow,
   createProductsWorkflow,
   createRegionsWorkflow,
   createSalesChannelsWorkflow,
@@ -39,6 +40,14 @@ type SeedProduct = {
   price: number
   images: string[]
   skuPrefix: string
+}
+
+/** Category names shown in Hebrew, with Latin handles for clean URLs. */
+const CATEGORY_HANDLES: Record<string, string> = {
+  חולצות: "shirts",
+  סווטשירטים: "sweatshirts",
+  מכנסיים: "pants",
+  נעליים: "shoes",
 }
 
 const PRODUCTS: SeedProduct[] = [
@@ -286,10 +295,33 @@ export default async function initial_data_seed({
     input: {
       product_categories: categoryNames.map((name) => ({
         name,
+        handle: CATEGORY_HANDLES[name],
         is_active: true,
       })),
     },
   })
+
+  // Size and color are shared options, so the storefront can filter every
+  // category by them. Each product links only the values it comes in.
+  const allSizes = [...new Set(PRODUCTS.flatMap((p) => p.sizes))]
+  const allColors = [...new Set(PRODUCTS.flatMap((p) => p.colors.map((c) => c.name)))]
+  const { result: sharedOptions } = await createProductOptionsWorkflow(container).run({
+    input: {
+      product_options: [
+        { title: "מידה", values: allSizes },
+        { title: "צבע", values: allColors },
+      ],
+    },
+  })
+  const { data: optionRows } = await query.graph({
+    entity: "product_option",
+    fields: ["id", "title", "values.id", "values.value"],
+    filters: { id: sharedOptions.map((o) => o.id) },
+  })
+  const sizeOption = optionRows.find((o) => o.title === "מידה")!
+  const colorOption = optionRows.find((o) => o.title === "צבע")!
+  const valueIds = (option: typeof sizeOption, values: string[]) =>
+    option.values!.filter((v) => values.includes(v!.value)).map((v) => v!.id)
 
   await createProductsWorkflow(container).run({
     input: {
@@ -305,8 +337,8 @@ export default async function initial_data_seed({
         ],
         images: product.images.map((file) => ({ url: `${IMAGE_BASE}/${file}` })),
         options: [
-          { title: "מידה", values: product.sizes },
-          { title: "צבע", values: product.colors.map((c) => c.name) },
+          { id: sizeOption.id, value_ids: valueIds(sizeOption, product.sizes) },
+          { id: colorOption.id, value_ids: valueIds(colorOption, product.colors.map((c) => c.name)) },
         ],
         variants: product.colors.flatMap((color) =>
           product.sizes.map((size) => ({

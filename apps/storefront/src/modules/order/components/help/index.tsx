@@ -5,15 +5,15 @@ import React from "react"
 const Help = () => {
   return (
     <div className="mt-6">
-      <Heading className="text-base-semi">Need help?</Heading>
+      <Heading className="text-base-semi">צריכים עזרה?</Heading>
       <div className="text-base-regular my-2">
         <ul className="gap-y-2 flex flex-col">
           <li>
-            <LocalizedClientLink href="/contact">Contact</LocalizedClientLink>
+            <LocalizedClientLink href="/contact">צור קשר</LocalizedClientLink>
           </li>
           <li>
             <LocalizedClientLink href="/contact">
-              Returns & Exchanges
+              החזרות והחלפות
             </LocalizedClientLink>
           </li>
         </ul>

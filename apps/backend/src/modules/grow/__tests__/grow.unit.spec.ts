@@ -1,3 +1,4 @@
+/// <reference types="jest" />
 import { GrowClient } from "../client"
 import GrowPaymentProviderService from "../service"
 import { cleanText, normalizeIsraeliMobile, readWebhookFields, sumsMatch } from "../utils"
