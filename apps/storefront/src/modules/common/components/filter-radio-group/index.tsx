@@ -26,10 +26,10 @@ const FilterRadioGroup = ({
           <div
             key={i.value}
             className={clx("flex items-center", {
-              "ml-[-23px]": i.value === value,
+              "ms-[-23px]": i.value === value,
             })}
           >
-            {i.value === value && <EllipseMiniSolid className="mr-2" />}
+            {i.value === value && <EllipseMiniSolid className="me-2" />}
             <RadioGroup.Item
               checked={i.value === value}
               onChange={() => handleChange(i.value)}

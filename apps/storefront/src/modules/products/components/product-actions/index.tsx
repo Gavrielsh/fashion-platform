@@ -186,7 +186,7 @@ export default function ProductActions({
               className="text-small-regular text-ui-fg-subtle"
               data-testid="product-availability"
             >
-              {inStock ? "In stock" : "Out of stock"}
+              {inStock ? "במלאי" : "אזל מהמלאי"}
             </p>
           )}
 
@@ -205,10 +205,10 @@ export default function ProductActions({
             data-testid="add-product-button"
           >
             {!selectedVariant
-              ? "Select variant"
+              ? "בחרו מידה וצבע"
               : !inStock || !isValidVariant
-              ? "Out of stock"
-              : "Add to cart"}
+              ? "אזל מהמלאי"
+              : "הוספה לסל"}
           </Button>
         </form>
         <MobileActions

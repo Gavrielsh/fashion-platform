@@ -57,3 +57,7 @@ Thumbs.db
 **/.DS_Store
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Written by the Next.js dev server
+apps/storefront/AGENTS.md
+apps/storefront/CLAUDE.md

@@ -11,8 +11,8 @@ export const dynamic = "force-static"
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: "Shipping information",
-  description: "Shipping rates and delivery times.",
+  title: "מידע על משלוחים",
+  description: "מחירי משלוח וזמני אספקה.",
 }
 
 export default async function ShippingPage(props: {
@@ -22,16 +22,15 @@ export default async function ShippingPage(props: {
   const { current, currencyCode } = await getStorePolicies(countryCode)
 
   return (
-    <PolicyPage title="Shipping information">
+    <PolicyPage title={"מידע על משלוחים"}>
       {current ? (
         <>
           <p>
-            Orders to {countryCode.toUpperCase()} ship with the following rates
-            and delivery times.
+            הזמנות ל {countryCode.toUpperCase()} נשלחות בתעריפים ובזמני האספקה הבאים.
           </p>
           <ShippingSummary policies={current} currencyCode={currencyCode} />
           <p className="text-ui-fg-subtle">
-            Available shipping methods and final costs are shown at checkout.
+            אפשרויות המשלוח והמחיר הסופי מוצגים בתשלום.
           </p>
         </>
       ) : (

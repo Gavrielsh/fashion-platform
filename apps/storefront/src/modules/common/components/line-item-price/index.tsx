@@ -21,12 +21,12 @@ const LineItemPrice = ({
 
   return (
     <div className="flex flex-col gap-x-2 text-ui-fg-subtle items-end">
-      <div className="text-left">
+      <div className="text-start">
         {hasReducedPrice && (
           <>
             <p>
               {style === "default" && (
-                <span className="text-ui-fg-subtle">Original: </span>
+                <span className="text-ui-fg-subtle">מחיר מקורי: </span>
               )}
               <span
                 className="line-through text-ui-fg-muted"
