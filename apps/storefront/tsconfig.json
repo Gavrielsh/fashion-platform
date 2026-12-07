@@ -54,6 +54,7 @@
     ".next",
     ".nyc_output",
     "coverage",
-    "jest-coverage"
+    "jest-coverage",
+    "**/*.test.ts"
   ]
 }

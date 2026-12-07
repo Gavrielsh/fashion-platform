@@ -13,11 +13,13 @@ import LanguageSelect from "../language-select"
 import { Locale } from "@lib/data/locales"
 
 
+// Keys stay in English for test ids; labels are what shoppers see.
 const SideMenuItems = {
-  Home: "/",
-  Store: "/store",
-  Account: "/account",
-  Cart: "/cart",
+  Home: { href: "/", label: "דף הבית" },
+  Store: { href: "/store", label: "חנות" },
+  Stylist: { href: "/stylist", label: "סטייליסט אישי" },
+  Account: { href: "/account", label: "החשבון שלי" },
+  Cart: { href: "/cart", label: "סל קניות" },
 }
 
 type SideMenuProps = {
@@ -78,7 +80,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                       </button>
                     </div>
                     <ul className="flex flex-col gap-6 items-start justify-start">
-                      {Object.entries(SideMenuItems).map(([name, href]) => {
+                      {Object.entries(SideMenuItems).map(([name, { href, label }]) => {
                         return (
                           <li key={name}>
                             <LocalizedClientLink
@@ -87,7 +89,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                               onClick={close}
                               data-testid={`${name.toLowerCase()}-link`}
                             >
-                              {name}
+                              {label}
                             </LocalizedClientLink>
                           </li>
                         )
